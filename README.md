@@ -139,12 +139,14 @@ A RED status means the user is not a member of the required AD group for that se
 
 ## Branch Strategy
 
-The repository uses environment branches:
-
-| Branch | Environment |
+| Branch | Purpose |
 |---|---|
-| `prod` | Production |
-| `test` | Integration / Test |
-| `staging` | QA / Staging |
+| `main` | Stable baseline — do not commit directly |
+| `test` | Your starting point — branch off from here |
+| `qs` | Target for your pull request |
 
-Your assignment will indicate the target environment for your changes.
+**Workflow:**
+1. Checkout `test`
+2. Create your own branch: `git checkout -b firstname-lastname`
+3. Make your changes and commit
+4. Open a pull request from your branch into `qs`
