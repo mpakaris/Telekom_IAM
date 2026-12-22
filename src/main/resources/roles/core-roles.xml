@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<roleDefinitions>
+
+  <role name="EMPLOYEE" type="BUSINESS">
+    <description>Standard employee — baseline access for all T-Systems staff</description>
+    <entitlements>
+      <entitlement ref="PORTAL_LOGIN"/>
+      <entitlement ref="REPORT_VIEW"/>
+    </entitlements>
+    <policy>
+      <condition type="STATUS" value="ACTIVE"/>
+    </policy>
+  </role>
+
+  <role name="MANAGER" type="BUSINESS">
+    <description>People manager — additional access for direct report management</description>
+    <entitlements>
+      <entitlement ref="PORTAL_LOGIN"/>
+      <entitlement ref="HR_READ"/>
+      <entitlement ref="REPORT_VIEW"/>
+      <entitlement ref="REPORT_EXPORT"/>
+    </entitlements>
+    <policy>
+      <condition type="JOB_LEVEL" value="MANAGER"/>
+    </policy>
+  </role>
+
+  <role name="IT_ADMIN" type="IT">
+    <description>IT administrator — elevated system access for infrastructure and support tasks</description>
+    <entitlements>
+      <entitlement ref="PORTAL_LOGIN"/>
+      <entitlement ref="USER_MGMT"/>
+      <entitlement ref="SYSTEM_CONFIG"/>
+      <entitlement ref="AUDIT_LOG_READ"/>
+      <entitlement ref="FINANCE_WRITE"/>
+    </entitlements>
+    <policy>
+      <condition type="DEPARTMENT" value="IT"/>
+      <sodExclusion role="FINANCE_USER"/>
+    </policy>
+  </role>
+
+  <role name="HR_ADMIN" type="BUSINESS">
+    <description>HR administrator — access to employee data and HR workflows</description>
+    <entitlements>
+      <entitlement ref="PORTAL_LOGIN"/>
+      <entitlement ref="HR_READ"/>
+      <entitlement ref="HR_WRITE"/>
+      <entitlement ref="PORTAL_ADMIN"/>
+    </entitlements>
+    <policy>
+      <condition type="DEPARTMENT" value="HR"/>
+    </policy>
+  </role>
+
+  <role name="READ_ONLY" type="IT">
+    <description>Read-only access — contractors and auditors with view-only permissions</description>
+    <entitlements>
+      <entitlement ref="PORTAL_LOGIN"/>
+      <entitlement ref="REPORT_VIEW"/>
+    </entitlements>
+    <policy>
+      <condition type="EMPLOYMENT_TYPE" value="CONTRACTOR"/>
+    </policy>
+  </role>
+
+  <role name="FINANCE_USER" type="BUSINESS">
+    <description>Finance department user — access to financial systems and reporting</description>
+    <entitlements>
+      <entitlement ref="PORTAL_LOGIN"/>
+      <entitlement ref="FINANCE_READ"/>
+      <entitlement ref="FINANCE_WRITE"/>
+      <entitlement ref="REPORT_EXPORT"/>
+    </entitlements>
+    <policy>
+      <condition type="DEPARTMENT" value="FINANCE"/>
+      <sodExclusion role="IT_ADMIN"/>
+    </policy>
+  </role>
+
+  <role name="DEVELOPER" type="IT">
+    <description>Software developer — access to dev tooling, repos, and non-production environments</description>
+    <entitlements>
+      <entitlement ref="PORTAL_LOGIN"/>
+      <entitlement ref="DEV_TOOLS"/>
+    </entitlements>
+    <policy>
+      <condition type="DEPARTMENT" value="ENGINEERING"/>
+      <sodExclusion role="FIANCE_USER"/>
+    </policy>
+  </role>
+
+  <role name="AUDITOR" type="BUSINESS">
+    <description>Internal/external auditor — read access to logs, roles, and compliance reports</description>
+    <entitlements>
+      <entitlement ref="PORTAL_LOGIN"/>
+      <entitlement ref="AUDIT_LOG_READ"/>
+      <entitlement ref="REPORT_VIEW"/>
+      <entitlement ref="REPORT_EXPORT"/>
+    </entitlements>
+    <policy>
+      <condition type="EMPLOYMENT_TYPE" value="AUDITOR"/>
+    </policy>
+  </role>
+
+</roleDefinitions>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Audit Log — T-Systems IAM</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <style>
+    :root { --bs-primary:#E20074; --bs-primary-rgb:226,0,116; }
+    body { display:flex; min-height:100vh; }
+    .sidebar { width:260px; min-height:100vh; background:#1a2035; }
+    .sidebar .sidebar-logo { width:32px; height:32px; border-radius:6px; object-fit:cover; }
+    .sidebar .nav-link:hover { background:rgba(255,255,255,.1); border-radius:6px; }
+    .main-content { flex:1; background:#f5f6fa; }
+    .log-row-error td { background:#fff5f5; }
+    .log-row-warn  td { background:#fffbf0; }
+    .log-message { font-family:monospace; font-size:.8rem; white-space:pre-wrap; word-break:break-word; max-width:500px; }
+  </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<div class="main-content p-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h4 class="mb-0 fw-bold">Audit Log</h4>
+    </div>
+    <div class="d-flex gap-2">
+      <span th:if="${errorCount > 0}" class="badge bg-danger" th:text="${errorCount + ' ERROR'}">-</span>
+      <span th:if="${warnCount > 0}"  class="badge bg-warning text-dark" th:text="${warnCount + ' WARN'}">-</span>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body p-0">
+      <table class="table mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Time</th>
+            <th>Level</th>
+            <th>Source</th>
+            <th>Message</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="log : ${logs}"
+              th:class="${log.level == 'ERROR' ? 'log-row-error' : (log.level == 'WARN' ? 'log-row-warn' : '')}">
+            <td class="text-nowrap">
+              <small th:text="${#temporals.format(log.eventTime, 'yyyy-MM-dd HH:mm:ss')}">-</small>
+            </td>
+            <td>
+              <span th:class="${log.level == 'ERROR' ? 'badge bg-danger' : (log.level == 'WARN' ? 'badge bg-warning text-dark' : 'badge bg-secondary')}"
+                    th:text="${log.level}">-</span>
+            </td>
+            <td>
+              <small class="text-muted font-monospace" th:text="${log.sourceClass}">-</small>
+            </td>
+            <td>
+              <div class="log-message" th:text="${log.message}">-</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

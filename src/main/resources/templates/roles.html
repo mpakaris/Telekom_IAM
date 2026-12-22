@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Roles &amp; Entitlements — T-Systems IAM</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <style>
+    :root { --bs-primary:#E20074; --bs-primary-rgb:226,0,116; }
+    body { display:flex; min-height:100vh; }
+    .sidebar { width:260px; min-height:100vh; background:#1a2035; }
+    .sidebar .sidebar-logo { width:32px; height:32px; border-radius:6px; object-fit:cover; }
+    .sidebar .nav-link:hover { background:rgba(255,255,255,.1); border-radius:6px; }
+    .main-content { flex:1; background:#f5f6fa; }
+    .ent-pill { font-size:.75rem; }
+  </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<div class="main-content p-4">
+  <div class="mb-4">
+    <h4 class="mb-0 fw-bold">Roles &amp; Entitlements</h4>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Role</th>
+            <th>Type</th>
+            <th>Scope</th>
+            <th>Entitlements</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="entry : ${roleEntitlements}">
+            <td class="fw-semibold" th:text="${entry.key.name}">-</td>
+            <td>
+              <span th:class="${entry.key.type.name() == 'BUSINESS' ? 'badge bg-primary bg-opacity-10 text-primary border' : 'badge bg-secondary bg-opacity-10 text-secondary border'}"
+                    th:text="${entry.key.type}">-</span>
+            </td>
+            <td>
+              <span th:if="${entry.key.location != null}" class="badge bg-info bg-opacity-10 text-info border"
+                    th:text="${entry.key.location.name}">-</span>
+              <span th:if="${entry.key.location == null}" class="badge bg-light text-muted border">Global</span>
+            </td>
+            <td>
+              <div class="d-flex flex-wrap gap-1">
+                <span th:each="ent : ${entry.value}"
+                      class="badge bg-light text-dark border ent-pill"
+                      th:text="${ent.name}">-</span>
+                <span th:if="${#lists.isEmpty(entry.value)}" class="text-muted">—</span>
+              </div>
+            </td>
+            <td><small class="text-muted" th:text="${entry.key.description}">-</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

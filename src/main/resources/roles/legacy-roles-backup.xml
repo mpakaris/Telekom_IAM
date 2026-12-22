@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<roleDefinitions version="0.9" deprecated="true">
+
+  <role name="BASIC_USER" type="BUSINESS">
+    <description>Legacy baseline role, replaced by EMPLOYEE</description>
+    <entitlements>
+      <entitlement ref="PORTAL_LOGIN"/>
+    </entitlements>
+  </role>
+
+  <role name="POWER_USER" type="IT">
+    <description>Legacy elevated role, replaced by IT_ADMIN</description>
+    <entitlements>
+      <entitlement ref="PORTAL_LOGIN"/>
+      <entitlement ref="USER_MGMT"/>
+    </entitlements>
+  </role>
+
+  <role name="FINANCE_VIEWER" type="BUSINESS">
+    <description>Legacy read-only finance access, merged into FINANCE_USER</description>
+    <entitlements>
+      <entitlement ref="FINANCE_READ"/>
+    </entitlements>
+  </role>
+
+</roleDefinitions>

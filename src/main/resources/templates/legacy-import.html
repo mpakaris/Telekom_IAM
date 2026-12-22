@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Legacy Import Tool — T-Systems IAM</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <style>
+    :root { --bs-primary:#E20074; --bs-primary-rgb:226,0,116; }
+    body { display:flex; min-height:100vh; }
+    .sidebar { width:260px; min-height:100vh; background:#1a2035; }
+    .sidebar .sidebar-logo { width:32px; height:32px; border-radius:6px; object-fit:cover; }
+    .sidebar .nav-link:hover { background:rgba(255,255,255,.1); border-radius:6px; }
+    .main-content { flex:1; background:#f5f6fa; }
+  </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<div class="main-content p-4">
+  <div class="mb-4">
+    <h4 class="mb-0 fw-bold">Legacy Import Tool</h4>
+    <small class="text-muted">Bulk import from legacy IGA systems — CSV / LDIF format</small>
+  </div>
+
+  <div class="alert alert-warning">
+    <strong>⚠ Deprecated:</strong> This tool imports from legacy formats. Use the Aggregation API for current source system connectivity.
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header fw-semibold">Import Configuration</div>
+    <div class="card-body">
+      <form action="/api/v1/legacy/import" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="form-label">Import Format</label>
+          <select class="form-select">
+            <option>CSV — User export</option>
+            <option>LDIF — Directory export</option>
+            <option>XML — SailPoint IdentityIQ export</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">File</label>
+          <input type="file" class="form-control" name="importFile">
+        </div>
+        <div class="mb-3 form-check">
+          <input type="checkbox" class="form-check-input" id="dryRun" checked>
+          <label class="form-check-label" for="dryRun">Dry run (preview only, no changes applied)</label>
+        </div>
+        <button type="submit" class="btn btn-primary">Start Import</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

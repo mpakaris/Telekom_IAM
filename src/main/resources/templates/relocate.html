@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Relocate Employee — T-Systems IAM</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <style>
+    :root { --bs-primary:#E20074; --bs-primary-rgb:226,0,116; }
+    body { display:flex; min-height:100vh; }
+    .sidebar { width:260px; min-height:100vh; background:#1a2035; }
+    .sidebar .sidebar-logo { width:32px; height:32px; border-radius:6px; object-fit:cover; }
+    .sidebar .nav-link:hover { background:rgba(255,255,255,.1); border-radius:6px; }
+    .main-content { flex:1; background:#f5f6fa; }
+  </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<div class="main-content p-4">
+  <div class="mb-4">
+    <h4 class="mb-0 fw-bold">Relocate Employee</h4>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-header bg-white fw-semibold">Location Transfer</div>
+        <div class="card-body">
+
+          <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+          <div th:if="${error}"   class="alert alert-danger"  th:text="${error}"></div>
+
+          <form th:action="@{/ui/relocate}" method="post">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Employee</label>
+              <select name="userId" class="form-select" required>
+                <option value="" disabled selected>—</option>
+                <option th:each="c : ${candidates}"
+                        th:value="${c.id}"
+                        th:text="${c.firstName + ' ' + c.lastName + ' (' + c.username + ') — ' + (c.location != null ? c.location.name : 'No location')}">
+                </option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">New Location</label>
+              <select name="newLocationId" class="form-select" required>
+                <option value="" disabled selected>—</option>
+                <option th:each="l : ${locations}"
+                        th:value="${l.id}"
+                        th:text="${l.name}">
+                </option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Requested By</label>
+              <select name="requestedBy" class="form-select" required>
+                <option value="" disabled selected>—</option>
+                <option th:each="u : ${activeUsers}"
+                        th:value="${u.username}"
+                        th:text="${u.username + ' — ' + u.firstName + ' ' + u.lastName}">
+                </option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Process Relocation</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

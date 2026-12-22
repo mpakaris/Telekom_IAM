@@ -1,0 +1,96 @@
+services:
+
+  iga-db:
+    image: postgres:15-alpine
+    container_name: iga-db
+    environment:
+      POSTGRES_DB: iga
+      POSTGRES_USER: iga
+      POSTGRES_PASSWORD: iga
+    ports:
+      - "5432:5432"
+    volumes:
+      - iga-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iga -d iga"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  target-hr-db:
+    image: postgres:15-alpine
+    container_name: target-hr-db
+    environment:
+      POSTGRES_DB: target_hr
+      POSTGRES_USER: target_hr
+      POSTGRES_PASSWORD: target_hr
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./docker/target-hr-db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U target_hr -d target_hr"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  openldap:
+    image: osixia/openldap:1.5.0
+    container_name: openldap
+    environment:
+      LDAP_ORGANISATION: "T-Systems"
+      LDAP_DOMAIN: "meridian.ag"
+      LDAP_ADMIN_PASSWORD: "admin"
+    ports:
+      - "389:389"
+    volumes:
+      - ./docker/openldap/seed.ldif:/container/service/slapd/assets/config/bootstrap/ldif/custom/seed.ldif
+    command: ["--copy-service"]
+
+  iga-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: iga-app
+    develop:
+      watch:
+        - path: ./src
+          action: rebuild
+        - path: ./pom.xml
+          action: rebuild
+    depends_on:
+      iga-db:
+        condition: service_healthy
+    environment:
+      DB_HOST: iga-db
+      DB_PORT: 5432
+      DB_NAME: iga
+      DB_USER: iga
+      DB_PASS: iga
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@meridian.ag
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    ports:
+      - "5050:80"
+    volumes:
+      - ./docker/pgadmin/servers.json:/pgadmin4/servers.json:ro
+      - ./docker/pgadmin/pgpass:/pgpass
+    entrypoint: /bin/sh -c "chmod 600 /pgpass && /entrypoint.sh"
+    depends_on:
+      - iga-db
+      - target-hr-db
+
+volumes:
+  iga-db-data:

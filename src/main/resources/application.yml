@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: meridian-iam
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:iga}
+    username: ${DB_USER:iga}
+    password: ${DB_PASS:iga}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+
+  thymeleaf:
+    cache: false
+    prefix: classpath:/templates/
+    suffix: .html
+
+server:
+  port: 8080
+  tomcat:
+    max-http-header-size: 1MB
+
+springdoc:
+  swagger-ui:
+    operationsSorter: method
+
+logging:
+  level:
+    com.meridian.iga: INFO
+    org.flywaydb: INFO
+
+ldap:
+  url: ldap://${LDAP_HOST:openldap}:${LDAP_PORT:389}
+  base: dc=meridian,dc=ag
+  manager-dn: cn=admin,dc=meridian,dc=ag
+  manager-password: ${LDAP_ADMIN_PASSWORD:admin}
+
+hr-system:
+  jdbc-url: jdbc:postgresql://${HR_DB_HOST:target-hr-db}:${HR_DB_PORT:5432}/wrong_schema_name
+  username: ${HR_DB_USER:target_hr}
+  password: ${HR_DB_PASS:target_hr}

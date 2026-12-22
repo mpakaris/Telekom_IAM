@@ -1,0 +1,75 @@
+CREATE TABLE hr_employees (
+    employee_id  VARCHAR(20)  PRIMARY KEY,
+    first_name   VARCHAR(100),
+    last_name    VARCHAR(100),
+    email        VARCHAR(200),
+    department   VARCHAR(100),
+    job_title    VARCHAR(100),
+    manager_id   VARCHAR(20),
+    hire_date    DATE,
+    status       VARCHAR(20),
+    cost_center  VARCHAR(20)
+);
+
+-- ~50 employees matching IGA seed data (same employee_id; slightly different name/email format)
+-- 5 new hires not yet in IGA (EMP-051..EMP-055)
+-- 3 terminated employees still ACTIVE in IGA (EMP-046, EMP-047, EMP-048 — already INACTIVE/LOCKED in IGA)
+
+INSERT INTO hr_employees (employee_id, first_name, last_name, email, department, job_title, manager_id, hire_date, status, cost_center) VALUES
+('EMP-001', 'Sarah',     'Mueller',     's.mueller@meridian.ag',      'HR',          'HR Business Partner',        'EMP-021', '2018-03-12', 'ACTIVE',     'CC-100'),
+('EMP-002', 'Thomas',    'Becker',      't.becker@meridian.ag',       'HR',          'Recruiter',                  'EMP-001', '2019-07-01', 'ACTIVE',     'CC-100'),
+('EMP-003', 'Anna',      'Schneider',   'a.schneider@meridian.ag',    'HR',          'HR Coordinator',             'EMP-001', '2020-01-15', 'ACTIVE',     'CC-100'),
+('EMP-004', 'Peter',     'Hoffmann',    'p.hoffmann@meridian.ag',     'HR',          'Compensation Analyst',       'EMP-022', '2017-05-22', 'ACTIVE',     'CC-100'),
+('EMP-005', 'Max',       'Weber',       'm.weber@meridian.ag',        'IT',          'IT Infrastructure Lead',     'EMP-023', '2016-09-01', 'ACTIVE',     'CC-200'),
+('EMP-006', 'Lisa',      'Fischer',     'l.fischer@meridian.ag',      'IT',          'Systems Administrator',      'EMP-005', '2018-11-01', 'ACTIVE',     'CC-200'),
+('EMP-007', 'Jan',       'Meyer',       'j.meyer@meridian.ag',        'IT',          'Network Engineer',           'EMP-005', '2019-04-15', 'ACTIVE',     'CC-200'),
+('EMP-008', 'Nina',      'Schulz',      'n.schulz@meridian.ag',       'IT',          'Helpdesk Analyst',           'EMP-006', '2021-02-01', 'ACTIVE',     'CC-200'),
+('EMP-009', 'Oliver',    'Wagner',      'o.wagner@meridian.ag',       'IT',          'Security Analyst',           'EMP-005', '2020-08-15', 'ACTIVE',     'CC-200'),
+('EMP-010', 'Karin',     'Braun',       'k.braun@meridian.ag',        'Finance',     'Financial Controller',       'EMP-021', '2015-06-01', 'ACTIVE',     'CC-300'),
+('EMP-011', 'Stefan',    'Zimmermann',  's.zimmermann@meridian.ag',   'Finance',     'Senior Accountant',          'EMP-010', '2017-03-01', 'ACTIVE',     'CC-300'),
+('EMP-012', 'Claudia',   'Schwarz',     'c.schwarz@meridian.ag',      'Finance',     'Accounts Payable Specialist','EMP-010', '2019-01-07', 'ACTIVE',     'CC-300'),
+('EMP-013', 'Michael',   'Krause',      'm.krause@meridian.ag',       'Finance',     'Budget Analyst',             'EMP-010', '2020-05-01', 'ACTIVE',     'CC-300'),
+('EMP-014', 'Sabine',    'Wolf',        's.wolf@meridian.ag',         'Finance',     'Accounts Receivable',        'EMP-010', '2018-09-15', 'ACTIVE',     'CC-300'),
+('EMP-015', 'Felix',     'Richter',     'f.richter@meridian.ag',      'Engineering', 'Software Engineer',          'EMP-022', '2019-06-01', 'ACTIVE',     'CC-400'),
+('EMP-016', 'Julia',     'Klein',       'j.klein@meridian.ag',        'Engineering', 'Frontend Developer',         'EMP-015', '2020-03-01', 'ACTIVE',     'CC-400'),
+('EMP-017', 'Markus',    'Neumann',     'm.neumann@meridian.ag',      'Engineering', 'Backend Developer',          'EMP-015', '2020-09-01', 'ACTIVE',     'CC-400'),
+('EMP-018', 'Laura',     'Lange',       'l.lange@meridian.ag',        'Engineering', 'DevOps Engineer',            'EMP-015', '2021-01-15', 'ACTIVE',     'CC-400'),
+('EMP-019', 'Tobias',    'Haas',        't.haas@meridian.ag',         'Engineering', 'QA Engineer',                'EMP-015', '2021-04-01', 'ACTIVE',     'CC-400'),
+('EMP-020', 'Sandra',    'Fritz',       's.fritz@meridian.ag',        'Engineering', 'Data Engineer',              'EMP-015', '2022-01-10', 'ACTIVE',     'CC-400'),
+('EMP-021', 'Dieter',    'Vogel',       'd.vogel@meridian.ag',        'Management',  'CEO',                        NULL,      '2010-01-01', 'ACTIVE',     'CC-001'),
+('EMP-022', 'Monika',    'Henning',     'm.henning@meridian.ag',      'Management',  'CTO',                        'EMP-021', '2013-04-01', 'ACTIVE',     'CC-001'),
+('EMP-023', 'Christian', 'Pohl',        'c.pohl@meridian.ag',         'Management',  'CFO',                        'EMP-021', '2014-07-01', 'ACTIVE',     'CC-001'),
+('EMP-024', 'Angela',    'Roth',        'a.roth@meridian.ag',         'HR',          'Training Coordinator',       'EMP-001', '2019-10-01', 'ACTIVE',     'CC-100'),
+('EMP-025', 'Bernd',     'Engel',       'b.engel@meridian.ag',        'IT',          'Database Administrator',     'EMP-005', '2017-11-01', 'ACTIVE',     'CC-200'),
+('EMP-026', 'Petra',     'Gunther',     'p.gunther@meridian.ag',      'Finance',     'Tax Analyst',                'EMP-023', '2018-02-01', 'ACTIVE',     'CC-300'),
+('EMP-027', 'Hans',      'Seidel',      'h.seidel@meridian.ag',       'Engineering', 'Solutions Architect',        'EMP-022', '2016-05-01', 'ACTIVE',     'CC-400'),
+('EMP-028', 'Ursula',    'Frank',       'u.frank@meridian.ag',        'HR',          'HR Generalist',              'EMP-001', '2020-07-01', 'ACTIVE',     'CC-100'),
+('EMP-029', 'Detlef',    'Bauer',       'd.bauer@meridian.ag',        'IT',          'Cloud Engineer',             'EMP-005', '2021-03-01', 'ACTIVE',     'CC-200'),
+('EMP-030', 'Ute',       'Lorenz',      'u.lorenz@meridian.ag',       'Finance',     'Financial Analyst',          'EMP-010', '2019-08-01', 'ACTIVE',     'CC-300'),
+('EMP-031', 'Gerhard',   'Schmitt',     'g.schmitt@meridian.ag',      'Compliance',  'Internal Auditor',           'EMP-021', '2016-01-01', 'ACTIVE',     'CC-500'),
+('EMP-032', 'Inga',      'Simon',       'i.simon@meridian.ag',        'Compliance',  'Compliance Officer',         'EMP-031', '2018-06-01', 'ACTIVE',     'CC-500'),
+('EMP-033', 'Martin',    'Busch',       'm.busch@meridian.ag',        'Engineering', 'Mobile Developer',           'EMP-015', '2022-04-01', 'ACTIVE',     'CC-400'),
+('EMP-034', 'Heike',     'Kunze',       'h.kunze@meridian.ag',        'HR',          'Payroll Specialist',         'EMP-001', '2017-09-15', 'ACTIVE',     'CC-100'),
+('EMP-035', 'Waldemar',  'Stein',       'w.stein@meridian.ag',        'IT',          'IT Security Engineer',       'EMP-009', '2020-11-01', 'ACTIVE',     'CC-200'),
+('EMP-036', 'Renate',    'Gross',       'r.gross@meridian.ag',        'Finance',     'Procurement Specialist',     'EMP-023', '2019-03-15', 'ACTIVE',     'CC-300'),
+('EMP-037', 'Hubert',    'Schwab',      'h.schwab@meridian.ag',       'Engineering', 'AI/ML Engineer',             'EMP-015', '2022-09-01', 'ACTIVE',     'CC-400'),
+('EMP-038', 'Erika',     'Arnold',      'e.arnold@meridian.ag',       'Management',  'Head of Operations',         'EMP-021', '2015-08-01', 'ACTIVE',     'CC-001'),
+('EMP-039', 'Ralf',      'Pfeiffer',    'r.pfeiffer@meridian.ag',     'IT',          'IT Project Manager',         'EMP-022', '2018-04-01', 'ACTIVE',     'CC-200'),
+('EMP-040', 'Sigrid',    'Winter',      's.winter@meridian.ag',       'Finance',     'Treasury Analyst',           'EMP-010', '2020-02-01', 'ACTIVE',     'CC-300'),
+('EMP-041', 'Norbert',   'Bohn',        'n.bohn@meridian.ag',         'Engineering', 'Platform Engineer',          'EMP-022', '2021-07-01', 'ACTIVE',     'CC-400'),
+('EMP-042', 'Birgit',    'Paul',        'b.paul@meridian.ag',         'HR',          'HR Data Analyst',            'EMP-001', '2022-01-01', 'ACTIVE',     'CC-100'),
+('EMP-043', 'Werner',    'Jung',        'w.jung@meridian.ag',         'Compliance',  'Risk Manager',               'EMP-031', '2017-07-01', 'ACTIVE',     'CC-500'),
+('EMP-044', 'Ilse',      'Otto',        'i.otto@meridian.ag',         'IT',          'Business Analyst',           'EMP-039', '2019-11-01', 'ACTIVE',     'CC-200'),
+('EMP-045', 'Horst',     'Bergmann',    'h.bergmann@meridian.ag',     'Engineering', 'Technical Lead',             'EMP-027', '2018-07-15', 'ACTIVE',     'CC-400'),
+
+-- Terminated employees (still ACTIVE/LOCKED in IGA — access review finding)
+('EMP-046', 'Ralph',     'Sommer',      'r.sommer@meridian.ag',       'IT',          'IT Consultant',              'EMP-005', '2017-05-01', 'TERMINATED', 'CC-200'),
+('EMP-047', 'Gabi',      'Ernst',       'g.ernst@meridian.ag',        'Finance',     'Finance Trainee',            'EMP-010', '2021-09-01', 'TERMINATED', 'CC-300'),
+('EMP-048', 'Franz',     'Kiefer',      'f.kiefer@meridian.ag',       'Engineering', 'Developer',                  'EMP-015', '2020-06-01', 'TERMINATED', 'CC-400'),
+
+-- New hires not yet in IGA (to be discovered by JDBC connector)
+('EMP-051', 'Lena',      'Hartmann',    'l.hartmann@meridian.ag',     'Engineering', 'Graduate Engineer',          'EMP-045', CURRENT_DATE - 2, 'ACTIVE',     'CC-400'),
+('EMP-052', 'Jonas',     'Meister',     'j.meister@meridian.ag',      'HR',          'HR Assistant',               'EMP-002', '2026-10-15', 'ACTIVE',     'CC-100'),
+('EMP-053', 'Carla',     'Brunner',     'c.brunner@meridian.ag',      'Finance',     'Junior Accountant',          'EMP-011', '2026-11-01', 'ACTIVE',     'CC-300'),
+('EMP-054', 'David',     'Kessler',     'd.kessler@meridian.ag',      'IT',          'Junior SysAdmin',            'EMP-006', '2026-11-01', 'ACTIVE',     'CC-200'),
+('EMP-055', 'Mia',       'Hoffmann',    'm.hoffmann@meridian.ag',     'Engineering', 'UX Designer',                'EMP-015', '2026-11-10', 'ACTIVE',     'CC-400');

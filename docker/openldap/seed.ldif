@@ -1,0 +1,397 @@
+# T-Systems — OpenLDAP seed data
+# Domain: dc=meridian,dc=ag
+
+dn: ou=Users,dc=meridian,dc=ag
+objectClass: organizationalUnit
+ou: Users
+
+dn: ou=Groups,dc=meridian,dc=ag
+objectClass: organizationalUnit
+ou: Groups
+
+# ---- Users ---- (must come before groups due to refint referential integrity)
+
+dn: uid=sarah.mueller,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: sarah.mueller
+cn: Sarah Mueller
+sn: Mueller
+givenName: Sarah
+mail: sarah.mueller@meridian.ag
+employeeNumber: EMP-001
+departmentNumber: HR
+title: HR Business Partner
+userPassword: {SSHA}placeholder
+
+dn: uid=thomas.becker,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: thomas.becker
+cn: Thomas Becker
+sn: Becker
+givenName: Thomas
+mail: thomas.becker@meridian.ag
+employeeNumber: EMP-002
+departmentNumber: HR
+title: Recruiter
+userPassword: {SSHA}placeholder
+
+dn: uid=anna.schneider,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: anna.schneider
+cn: Anna Schneider
+sn: Schneider
+givenName: Anna
+mail: anna.schneider@meridian.ag
+employeeNumber: EMP-003
+departmentNumber: HR
+title: HR Coordinator
+userPassword: {SSHA}placeholder
+
+dn: uid=peter.hoffmann,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: peter.hoffmann
+cn: Peter Hoffmann
+sn: Hoffmann
+givenName: Peter
+mail: peter.hoffmann@meridian.ag
+employeeNumber: EMP-004
+departmentNumber: HR
+title: Compensation Analyst
+userPassword: {SSHA}placeholder
+
+dn: uid=max.weber,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: max.weber
+cn: Max Weber
+sn: Weber
+givenName: Max
+mail: max.weber@meridian.ag
+employeeNumber: EMP-005
+departmentNumber: IT
+title: IT Infrastructure Lead
+userPassword: {SSHA}placeholder
+
+dn: uid=lisa.fischer,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: lisa.fischer
+cn: Lisa Fischer
+sn: Fischer
+givenName: Lisa
+mail: lisa.fischer@meridian.ag
+employeeNumber: EMP-006
+departmentNumber: IT
+title: Systems Administrator
+userPassword: {SSHA}placeholder
+
+dn: uid=jan.meyer,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: jan.meyer
+cn: Jan Meyer
+sn: Meyer
+givenName: Jan
+mail: jan.meyer@meridian.ag
+employeeNumber: EMP-007
+departmentNumber: IT
+title: Network Engineer
+userPassword: {SSHA}placeholder
+
+dn: uid=nina.schulz,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: nina.schulz
+cn: Nina Schulz
+sn: Schulz
+givenName: Nina
+mail: nina.schulz@meridian.ag
+employeeNumber: EMP-008
+departmentNumber: IT
+title: Helpdesk Analyst
+userPassword: {SSHA}placeholder
+
+dn: uid=oliver.wagner,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: oliver.wagner
+cn: Oliver Wagner
+sn: Wagner
+givenName: Oliver
+mail: oliver.wagner@meridian.ag
+employeeNumber: EMP-009
+departmentNumber: IT
+title: Security Analyst
+userPassword: {SSHA}placeholder
+
+dn: uid=karin.braun,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: karin.braun
+cn: Karin Braun
+sn: Braun
+givenName: Karin
+mail: karin.braun@meridian.ag
+employeeNumber: EMP-010
+departmentNumber: Finance
+title: Financial Controller
+userPassword: {SSHA}placeholder
+
+dn: uid=stefan.zimmermann,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: stefan.zimmermann
+cn: Stefan Zimmermann
+sn: Zimmermann
+givenName: Stefan
+mail: stefan.zimmermann@meridian.ag
+employeeNumber: EMP-011
+departmentNumber: Finance
+title: Senior Accountant
+userPassword: {SSHA}placeholder
+
+dn: uid=claudia.schwarz,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: claudia.schwarz
+cn: Claudia Schwarz
+sn: Schwarz
+givenName: Claudia
+mail: claudia.schwarz@meridian.ag
+employeeNumber: EMP-012
+departmentNumber: Finance
+title: Accounts Payable Specialist
+userPassword: {SSHA}placeholder
+
+dn: uid=michael.krause,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: michael.krause
+cn: Michael Krause
+sn: Krause
+givenName: Michael
+mail: michael.krause@meridian.ag
+employeeNumber: EMP-013
+departmentNumber: Finance
+title: Budget Analyst
+userPassword: {SSHA}placeholder
+
+dn: uid=sabine.wolf,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: sabine.wolf
+cn: Sabine Wolf
+sn: Wolf
+givenName: Sabine
+mail: sabine.wolf@meridian.ag
+employeeNumber: EMP-014
+departmentNumber: Finance
+title: Accounts Receivable
+userPassword: {SSHA}placeholder
+
+dn: uid=felix.richter,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: felix.richter
+cn: Felix Richter
+sn: Richter
+givenName: Felix
+mail: felix.richter@meridian.ag
+employeeNumber: EMP-015
+departmentNumber: Engineering
+title: Software Engineer
+userPassword: {SSHA}placeholder
+
+dn: uid=julia.klein,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: julia.klein
+cn: Julia Klein
+sn: Klein
+givenName: Julia
+mail: julia.klein@meridian.ag
+employeeNumber: EMP-016
+departmentNumber: Engineering
+title: Frontend Developer
+userPassword: {SSHA}placeholder
+
+dn: uid=markus.neumann,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: markus.neumann
+cn: Markus Neumann
+sn: Neumann
+givenName: Markus
+mail: markus.neumann@meridian.ag
+employeeNumber: EMP-017
+departmentNumber: Engineering
+title: Backend Developer
+userPassword: {SSHA}placeholder
+
+dn: uid=laura.lange,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: laura.lange
+cn: Laura Lange
+sn: Lange
+givenName: Laura
+mail: laura.lange@meridian.ag
+employeeNumber: EMP-018
+departmentNumber: Engineering
+title: DevOps Engineer
+userPassword: {SSHA}placeholder
+
+dn: uid=tobias.haas,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: tobias.haas
+cn: Tobias Haas
+sn: Haas
+givenName: Tobias
+mail: tobias.haas@meridian.ag
+employeeNumber: EMP-019
+departmentNumber: Engineering
+title: QA Engineer
+userPassword: {SSHA}placeholder
+
+dn: uid=abauer,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: abauer
+cn: Anna Bauer
+sn: Bauer
+givenName: Anna
+mail: a.bauer@meridian.ag
+employeeNumber: EMP-066
+departmentNumber: Engineering
+title: Junior Software Engineer
+userPassword: {SSHA}placeholder
+
+dn: uid=dieter.vogel,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: dieter.vogel
+cn: Dieter Vogel
+sn: Vogel
+givenName: Dieter
+mail: dieter.vogel@meridian.ag
+employeeNumber: EMP-021
+departmentNumber: Management
+title: CEO
+userPassword: {SSHA}placeholder
+
+dn: uid=monika.henning,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: monika.henning
+cn: Monika Henning
+sn: Henning
+givenName: Monika
+mail: monika.henning@meridian.ag
+employeeNumber: EMP-022
+departmentNumber: Management
+title: Vienna Location Head
+userPassword: {SSHA}placeholder
+
+dn: uid=gerhard.schmitt,ou=Users,dc=meridian,dc=ag
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+uid: gerhard.schmitt
+cn: Gerhard Schmitt
+sn: Schmitt
+givenName: Gerhard
+mail: gerhard.schmitt@meridian.ag
+employeeNumber: EMP-031
+departmentNumber: Management
+title: Graz Location Head
+userPassword: {SSHA}placeholder
+
+# ---- Groups ---- (all member DNs must exist before this section)
+
+dn: cn=Outlook-Users,ou=Groups,dc=meridian,dc=ag
+objectClass: groupOfNames
+cn: Outlook-Users
+member: uid=max.weber,ou=Users,dc=meridian,dc=ag
+member: uid=lisa.fischer,ou=Users,dc=meridian,dc=ag
+member: uid=jan.meyer,ou=Users,dc=meridian,dc=ag
+member: uid=nina.schulz,ou=Users,dc=meridian,dc=ag
+member: uid=karin.braun,ou=Users,dc=meridian,dc=ag
+member: uid=stefan.zimmermann,ou=Users,dc=meridian,dc=ag
+member: uid=felix.richter,ou=Users,dc=meridian,dc=ag
+member: uid=dieter.vogel,ou=Users,dc=meridian,dc=ag
+member: uid=abauer,ou=Users,dc=meridian,dc=ag
+member: uid=monika.henning,ou=Users,dc=meridian,dc=ag
+
+dn: cn=VPN-Users,ou=Groups,dc=meridian,dc=ag
+objectClass: groupOfNames
+cn: VPN-Users
+member: uid=max.weber,ou=Users,dc=meridian,dc=ag
+member: uid=lisa.fischer,ou=Users,dc=meridian,dc=ag
+member: uid=abauer,ou=Users,dc=meridian,dc=ag
+
+dn: cn=IT_Admins,ou=Groups,dc=meridian,dc=ag
+objectClass: groupOfNames
+cn: IT_Admins
+member: uid=max.weber,ou=Users,dc=meridian,dc=ag
+member: uid=lisa.fischer,ou=Users,dc=meridian,dc=ag
+member: uid=jan.meyer,ou=Users,dc=meridian,dc=ag
+
+dn: cn=Finance_Users,ou=Groups,dc=meridian,dc=ag
+objectClass: groupOfNames
+cn: Finance_Users
+member: uid=karin.braun,ou=Users,dc=meridian,dc=ag
+member: uid=stefan.zimmermann,ou=Users,dc=meridian,dc=ag
+member: uid=claudia.schwarz,ou=Users,dc=meridian,dc=ag
+member: uid=michael.krause,ou=Users,dc=meridian,dc=ag
+member: uid=sabine.wolf,ou=Users,dc=meridian,dc=ag
+
+dn: cn=Developers,ou=Groups,dc=meridian,dc=ag
+objectClass: groupOfNames
+cn: Developers
+member: uid=felix.richter,ou=Users,dc=meridian,dc=ag
+member: uid=julia.klein,ou=Users,dc=meridian,dc=ag
+member: uid=markus.neumann,ou=Users,dc=meridian,dc=ag
+member: uid=laura.lange,ou=Users,dc=meridian,dc=ag
+member: uid=tobias.haas,ou=Users,dc=meridian,dc=ag
+
+dn: cn=HR_Staff,ou=Groups,dc=meridian,dc=ag
+objectClass: groupOfNames
+cn: HR_Staff
+member: uid=sarah.mueller,ou=Users,dc=meridian,dc=ag
+member: uid=thomas.becker,ou=Users,dc=meridian,dc=ag
+member: uid=anna.schneider,ou=Users,dc=meridian,dc=ag
+member: uid=peter.hoffmann,ou=Users,dc=meridian,dc=ag
+
+dn: cn=Outlook-Managers,ou=Groups,dc=meridian,dc=ag
+objectClass: groupOfNames
+cn: Outlook-Managers
+member: uid=monika.henning,ou=Users,dc=meridian,dc=ag
+member: uid=felix.richter,ou=Users,dc=meridian,dc=ag
+member: uid=dieter.vogel,ou=Users,dc=meridian,dc=ag

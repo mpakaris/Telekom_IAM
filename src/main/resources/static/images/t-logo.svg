@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" fill="#E20074"/>
+  <!-- T-mark: bar + stem with two notch cutouts at the junction -->
+  <polygon points="
+    20,14
+    80,14
+    80,29
+    62,29
+    62,83
+    66,83
+    66,90
+    34,90
+    34,83
+    38,83
+    38,29
+    20,29
+  " fill="white"/>
+</svg>

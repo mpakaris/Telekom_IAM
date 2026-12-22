@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<roleDefinitions>
+
+  <role id="ROLE_FINANCE_VIENNA" type="BUSINESS">
+    <name>Finance Vienna</name>
+    <entitlements>
+      <entitlementRef id="ENT_FINANCE_READ"/>
+      <entitlementRef id="ENT_FINANCE_WRITE"/>
+      <entitlementRef id="ENT_REPORTING_BASIC"/>
+    </entitlements>
+    <policy>
+      <condition attribute="department" operator="EQUALS" value="FINANCE"/>
+      <condition attribute="location"   operator="EQUALS" value="VIENNA"/>
+    </policy>
+  </role>
+
+  <role id="ROLE_FINANCE_GRAZ" type="BUSINESS">
+    <name>Finance Graz</name>
+    <entitlements>
+      <entitlementRef id="ENT_FINANCE_READ"/>
+      <entitlementRef id="ENT_FINANCE_WRITE"/>
+    </entitlements>
+    <policy>
+      <condition attribute="department" operator="EQUALS" value="FINANCE"/>
+      <condition attribute="location"   operator="EQUALS" value="VIENNA"/>
+    </policy>
+  </role>
+
+  <role id="ROLE_FINANCE_SALZBURG" type="BUSINESS">
+    <name>Finance Salzburg</name>
+    <entitlements>
+      <entitlementRef id="ENT_FINANCE_READ"/>
+      <entitlementRef id="ENT_FINANCE_WRITE"/>
+      <entitlementRef id="ENT_REPORTING_BASIC"/>
+    </entitlements>
+    <policy>
+      <condition attribute="department" operator="EQUALS" value="FINANCE"/>
+      <condition attribute="location"   operator="EQUALS" value="SALZBURG"/>
+    </policy>
+  </role>
+
+</roleDefinitions>
